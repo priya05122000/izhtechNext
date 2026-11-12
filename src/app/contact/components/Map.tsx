@@ -11,7 +11,7 @@ const Map = () => {
             {!showMap ? (
                 <div className="relative">
                     <Image
-                        src="/izhtechmap.webp"
+                        src="/izhtech-office-location-map.webp"
                         alt="Izh Tech Location"
                         width={1600}
                         height={600}

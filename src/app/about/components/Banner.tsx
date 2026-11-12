@@ -33,7 +33,7 @@ const Banner = () => {
                             variants="green"
                         />
                         <Image
-                            src="/images/about/bannernew.webp"
+                            src="/images/about/izhtech-team-office-workspace.webp"
                             alt="Business Growth Solution"
                             width={651}
                             height={511}

@@ -81,7 +81,7 @@ export default function Process() {
         top-6
         bottom-5
         hidden
-        bg-[url('/images/Group11.webp')]
+        bg-[url('/images/process-section-lines-background.webp')]
         bg-right
         bg-cover
         bg-no-repeat

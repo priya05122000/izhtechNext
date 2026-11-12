@@ -1,29 +1,16 @@
 interface CustomObjectProps {
   variants:
-  | "line-purple-left"
   | "full"
   | "green"
   | "orange-half-circle-lines"
-  | "hero-left-full"
   | "circle-3"
   | "blue-short-line-left"
-  | "hero-left-full-gif"
-  | "purple-dots"
-  | "purple-line-small-right"
   | "green-disk"
   | "orange-disk"
-  | "blue-dots"
-  | "line-orange-left"
-  | "long-line-orange-left"
-  | "long-line-teal-left"
   | "line-teal-up"
-  | "teal-disk"
-  | "vector_one"
   | "half-dash-yellow"
   | "text-rotate"
-  | "yellow-doted"
-  | "green-doted"
-  | "vector_fixed";
+  | "yellow-doted";
 
   className: string;
   priority?: boolean;
@@ -36,9 +23,6 @@ function CustomObject({
 }: CustomObjectProps) {
 
   const objectVariants = {
-    "line-purple-left":
-      "/images/objects/purple-line-left.webp",
-
     "circle-3":
       "/images/objects/circle-3.webp",
 
@@ -47,35 +31,12 @@ function CustomObject({
 
     "full":
       "/images/objects/hero-background.webp",
-    // "full":
-    //   "/images/objects/izhtech_animation.gif",
 
     "green":
       "/images/objects/green.gif",
 
     "orange-half-circle-lines":
       "/images/objects/orange-half-circle-lines.webp",
-
-    "hero-left-full":
-      "/images/objects/hero-full.webp",
-
-    "hero-left-full-gif":
-      "/images/objects/hero-full.gif",
-
-    "purple-dots":
-      "/images/objects/purple-dots.webp",
-
-    "blue-dots":
-      "/images/objects/blue-dots.webp",
-
-    "line-orange-left":
-      "/images/objects/orange-line-left.webp",
-
-    "long-line-orange-left":
-      "/images/objects/orange-line-long-left.webp",
-
-    "long-line-teal-left":
-      "/images/objects/teal-line-long-left.webp",
 
     "green-disk":
       "/images/objects/green-disk.webp",
@@ -86,26 +47,11 @@ function CustomObject({
     "line-teal-up":
       "/images/objects/line-up-teal.webp",
 
-    "teal-disk":
-      "/images/objects/teal-disk.webp",
-
-    "purple-line-small-right":
-      "/images/objects/purple-line-right-small.gif",
-
-    "vector_one":
-      "/images/objects/Vector1.webp",
-
-    "vector_fixed":
-      "/images/objects/purple-line-right-small-rename.webp",
-
     "blue-short-line-left":
       "/images/objects/blue-short-line-left.gif",
 
     "text-rotate":
       "/images/objects/text-rotate.webp",
-
-    "green-doted":
-      "/images/objects/green-doted.webp",
 
     "yellow-doted":
       "/images/objects/yellow-doted.webp",
@@ -139,7 +85,6 @@ function CustomObject({
       height: 500,
     },
 
-
     "orange-half-circle-lines": {
       width: 150,
       height: 1000,
@@ -161,9 +106,7 @@ function CustomObject({
     },
   };
 
-  const imageSrc: string =
-    objectVariants[variants] ||
-    "/images/objects/purple-line-left.webp";
+  const imageSrc: string = objectVariants[variants];
 
   const size = objectSizes[
     variants as keyof typeof objectSizes

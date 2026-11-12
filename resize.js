@@ -1,13 +1,13 @@
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- CommonJS CLI script run via `node resize.js`
 // const sharp = require("sharp");
 
-// sharp("public/Frame.png")
+// sharp("public/unused/Frame.png")
 //     // .resize(200, 2--, {
 //     //     fit: "cover",
 //     //     position: "centre",
 //     // })
 //     .webp({ quality: 100, effort: 6 })
-//     .toFile("public/Frame.webp")
+//     .toFile("public/unused/Frame.webp")
 //     .then(() => console.log("✅ Done"))
 //     .catch(console.error);
 
@@ -18,8 +18,8 @@ const sharp = require("sharp");
 
 async function convertImage() {
   try {
-    const input = "public/Frame.png";
-    const output = "public/Frame.webp";
+    const input = "public/unused/Frame.png";
+    const output = "public/unused/Frame.webp";
 
     const image = sharp(input, {
       limitInputPixels: false,

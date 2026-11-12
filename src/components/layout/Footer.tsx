@@ -45,7 +45,7 @@ export default function Footer({
                     <div>
 
                         {/* <img
-                            src="/Logo-white.png"
+                            src="/izhtech-logo-white.png"
                             alt="Izh Tech Logo"
                             className="h-16 w-auto mb-4"
                             width={200}
@@ -55,7 +55,7 @@ export default function Footer({
                         /> */}
 
                         <Image
-                            src="/Logo-white.png"
+                            src="/izhtech-logo-white.png"
                             alt="Izh Tech Logo"
                             width={100}
                             height={80}

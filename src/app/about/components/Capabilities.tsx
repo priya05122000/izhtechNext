@@ -41,7 +41,7 @@ const Capabilities = () => {
                         className="w-full lg:w-1/2"
                     >
                         <Image
-                            src="/images/about/capabilitiesnew.webp"
+                            src="/images/about/izhtech-team-collaboration-meeting.webp"
                             alt="Izh Tech capabilities"
                             className="w-full h-auto object-cover"
                             width={651}

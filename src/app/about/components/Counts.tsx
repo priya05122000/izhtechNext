@@ -16,7 +16,7 @@ const Counts = ({ awards, designers }: CountsProps) => {
         <section className="mx-auto md:px-0 overflow-hidden px-5 sm:px-0 py-5 sm:py-0">
             <div className="bg-center justify-end bg-cover bg-no-repeat
   h-96 sm:h-120 md:h-144 lg:h-180
-  bg-[url('/images/about/bg.webp')]">
+  bg-[url('/images/about/stats-section-background.webp')]">
 
                 <div className="container bottom-0 flex flex-col items-end justify-end h-full mx-auto lg:px-8">
                     <div className="flex items-end justify-center md:justify-end">
