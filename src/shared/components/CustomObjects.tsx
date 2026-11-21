@@ -60,6 +60,11 @@ function CustomObject({
   // Only Lighthouse warning images
   const objectSizes = {
 
+    "circle-3": {
+      width: 431,
+      height: 431,
+    },
+
     "text-rotate": {
       width: 1100,
       height: 1000,

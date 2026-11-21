@@ -7,6 +7,7 @@ import { getAllProjects } from '@/src/services/projectService';
 import ProjectList from './component.tsx/ProjectList';
 
 import SectionHeader from '@/src/shared/components/SectionHeader';
+import { socialMetadata } from "@/src/lib/seo";
 
 interface ProjectListItem {
     slug: string;
@@ -16,15 +17,26 @@ interface ProjectListItem {
     descriptions?: { imagePath?: string }[];
 }
 
-export const metadata = {
-    title: "Our Projects and Case Studies - Izh Tech",
+const pageTitle =
+    "Our Projects and Case Studies - Izh Tech";
 
-    description:
-        "A showcase of professional digital projects by Izh Tech including web development, mobile applications, branding and digital solutions.",
+const pageDescription =
+    "A showcase of professional digital projects by Izh Tech including web development, mobile applications, branding and digital solutions.";
+
+export const metadata = {
+    title: pageTitle,
+
+    description: pageDescription,
 
     alternates: {
         canonical: "https://izhtech.com/project",
     },
+
+    ...socialMetadata({
+        title: pageTitle,
+        description: pageDescription,
+        path: "/project",
+    }),
 };
 
 const ProjectPage = async () => {

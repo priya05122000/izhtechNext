@@ -8,41 +8,33 @@ import BlogsList from "./components/BlogsList";
 import { getAllBlogPosts } from "@/src/services/blogPostService";
 
 import SectionHeader from "@/src/shared/components/SectionHeader";
+import { socialMetadata } from "@/src/lib/seo";
 
 interface BlogListItem {
     slug: string;
     title: string;
 }
 
-export const metadata = {
-    title: "Technology and Digital Marketing Blogs - Izh Tech",
+const pageTitle =
+    "Technology and Digital Marketing Blogs - Izh Tech";
 
-    description:
-        "Latest articles and insights on technology, digital marketing, web development, branding, and business solutions from Izh Tech.",
+const pageDescription =
+    "Latest articles and insights on technology, digital marketing, web development, branding, and business solutions from Izh Tech.";
+
+export const metadata = {
+    title: pageTitle,
+
+    description: pageDescription,
 
     alternates: {
         canonical: "https://izhtech.com/blog",
     },
 
-    openGraph: {
-        title: "Technology and Digital Marketing Blogs - Izh Tech",
-
-        description:
-            "Latest articles and insights on technology, digital marketing, web development, branding, and business solutions from Izh Tech.",
-
-        url: "https://izhtech.com/blog",
-
-        type: "website",
-    },
-
-    twitter: {
-        card: "summary_large_image",
-
-        title: "Technology and Digital Marketing Blogs - Izh Tech",
-
-        description:
-            "Latest articles and insights on technology, digital marketing, web development, branding, and business solutions from Izh Tech.",
-    },
+    ...socialMetadata({
+        title: pageTitle,
+        description: pageDescription,
+        path: "/blog",
+    }),
 };
 
 const BlogPage = async () => {

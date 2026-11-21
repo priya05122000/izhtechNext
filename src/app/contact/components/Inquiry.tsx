@@ -47,7 +47,7 @@ const Inquiry = ({ siteInfo, services }: InquiryProps) => {
                             <div
                                 className="lg:w-4/12 md:w-6/12"
                             >
-                                <h2 className="mb-3 text-xl font-black">Our Offices</h2>
+                                <h3 className="mb-3 text-xl font-black">Our Offices</h3>
                                 <p>Schedule your visit with us</p>
                             </div>
                             <div

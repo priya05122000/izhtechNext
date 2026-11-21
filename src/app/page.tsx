@@ -3,16 +3,28 @@ import React from 'react';
 import Script from "next/script";
 
 import HomePage from './home/page';
+import { socialMetadata } from "@/src/lib/seo";
+
+const pageTitle =
+  "Izh Tech | Software & Marketing Company in Nagercoil";
+
+const pageDescription =
+  "Software that works, marketing that gets it seen — Izh Tech is a software development and digital marketing agency in Nagercoil. Let's talk.";
 
 export const metadata = {
-  title: "Izh Tech | Software & Marketing Company in Nagercoil",
+  title: pageTitle,
 
-  description:
-    "Software that works, marketing that gets it seen — Izh Tech is a software development and digital marketing agency in Nagercoil. Let's talk.",
+  description: pageDescription,
 
   alternates: {
     canonical: "https://izhtech.com",
   },
+
+  ...socialMetadata({
+    title: pageTitle,
+    description: pageDescription,
+    path: "/",
+  }),
 };
 
 const page = () => {

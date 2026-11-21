@@ -11,6 +11,7 @@ import { getAllCareer } from "@/src/services/careerService";
 import CareerJobsWrapper from "./components/CareerJobsWrapper";
 
 import SectionHeader from "@/src/shared/components/SectionHeader";
+import { socialMetadata } from "@/src/lib/seo";
 
 interface JobModel {
   id: string;
@@ -28,35 +29,26 @@ interface JobRoleModel {
   roleStatus: boolean;
 }
 
-export const metadata = {
-  title: "Careers at Izh Tech | Apply Today",
+const pageTitle =
+  "Careers at Izh Tech | Apply Today";
 
-  description:
-    "Start your career with Izh Tech and work on exciting web development, mobile app development and digital marketing projects. Apply now.",
+const pageDescription =
+  "Start your career with Izh Tech and work on exciting web development, mobile app development and digital marketing projects. Apply now.";
+
+export const metadata = {
+  title: pageTitle,
+
+  description: pageDescription,
 
   alternates: {
     canonical: "https://izhtech.com/career",
   },
 
-  openGraph: {
-    title: "Careers at Izh Tech | Apply Today",
-
-    description:
-      "Start your career with Izh Tech and work on exciting web development, mobile app development and digital marketing projects. Apply now.",
-
-    url: "https://izhtech.com/career",
-
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-
-    title: "Careers at Izh Tech | Apply Today",
-
-    description:
-      "Start your career with Izh Tech and work on exciting web development, mobile app development and digital marketing projects. Apply now.",
-  },
+  ...socialMetadata({
+    title: pageTitle,
+    description: pageDescription,
+    path: "/career",
+  }),
 };
 
 const CareerPage = async () => {

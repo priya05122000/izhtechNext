@@ -6,6 +6,7 @@ import { getJobBySlug } from "@/src/services/JobService";
 
 import CareerView from "./components/CareerView";
 import { notFound } from "next/navigation";
+import { DEFAULT_OG_IMAGE } from "@/src/lib/seo";
 
 interface JobSlugPageProps {
     params: Promise<{
@@ -52,6 +53,8 @@ export async function generateMetadata({
 
             type:
                 "website",
+
+            images: [DEFAULT_OG_IMAGE],
         },
 
         twitter: {
@@ -63,6 +66,8 @@ export async function generateMetadata({
 
             description:
                 jobSlug?.shortNote,
+
+            images: [DEFAULT_OG_IMAGE.url],
         },
     };
 }

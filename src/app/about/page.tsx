@@ -16,36 +16,28 @@ import TestimonialsClient from "./components/TestimonialsClient";
 import MeetTheTeam from './components/MeetTheTeam'
 import SectionHeader from '@/src/shared/components/SectionHeader'
 import { getAllEmployees } from '@/src/services/employeeService';
+import { socialMetadata } from "@/src/lib/seo";
+
+const pageTitle =
+    "About Izh Tech and Our Digital Solutions Team";
+
+const pageDescription =
+    "Learn about Izh Tech and our focus on software, branding and digital growth solutions for businesses. Get in touch today.";
 
 export const metadata = {
-    title: "About Izh Tech and Our Digital Solutions Team",
+    title: pageTitle,
 
-    description:
-        "Learn about Izh Tech and our focus on software, branding and digital growth solutions for businesses. Get in touch today.",
+    description: pageDescription,
 
     alternates: {
         canonical: "https://izhtech.com/about",
     },
 
-    openGraph: {
-        title: "About Izh Tech and Our Digital Solutions Team",
-
-        description:
-            "Learn about Izh Tech and our focus on software, branding and digital growth solutions for businesses. Get in touch today.",
-
-        url: "https://izhtech.com/about",
-
-        type: "website",
-    },
-
-    twitter: {
-        card: "summary_large_image",
-
-        title: "About Izh Tech and Our Digital Solutions Team",
-
-        description:
-            "Learn about Izh Tech and our focus on software, branding and digital growth solutions for businesses. Get in touch today.",
-    },
+    ...socialMetadata({
+        title: pageTitle,
+        description: pageDescription,
+        path: "/about",
+    }),
 };
 
 const AboutPage = async () => {

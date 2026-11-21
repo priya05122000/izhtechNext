@@ -9,6 +9,7 @@ import ImageFirstServiceBlock from "./components/ImageFirstServiceBlock";
 import ImageSecondServiceBlock from "./components/ImageSecondServiceBlock";
 
 import SectionHeader from "@/src/shared/components/SectionHeader";
+import { socialMetadata } from "@/src/lib/seo";
 
 interface ServiceFeature {
     title?: string;
@@ -35,16 +36,27 @@ interface Services {
     serviceFeatures?: ServiceFeature[];
 }
 
-export const metadata = {
-    title: "Web Development and Digital Services - Izh Tech",
+const pageTitle =
+    "Web Development and Digital Services - Izh Tech";
 
-    description:
-        "Grow your business with web development, mobile app development, branding and digital marketing services. Get a free consultation today.",
+const pageDescription =
+    "Grow your business with web development, mobile app development, branding and digital marketing services. Get a free consultation today.";
+
+export const metadata = {
+    title: pageTitle,
+
+    description: pageDescription,
 
     alternates: {
         canonical:
             "https://izhtech.com/service",
     },
+
+    ...socialMetadata({
+        title: pageTitle,
+        description: pageDescription,
+        path: "/service",
+    }),
 };
 
 const ServicePage = async () => {

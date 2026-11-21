@@ -11,16 +11,28 @@ import { getAllSiteInfo } from '@/src/services/siteInfoService';
 import { getAllServices } from '@/src/services/mainService';
 
 import SectionHeader from '@/src/shared/components/SectionHeader';
+import { socialMetadata } from "@/src/lib/seo";
+
+const pageTitle =
+    "Contact Izh Tech | Get a Free Quote";
+
+const pageDescription =
+    "Ready to grow your business? Contact Izh Tech for software development, web development and digital marketing. Get your free consultation today.";
 
 export const metadata = {
-    title: "Contact Izh Tech | Get a Free Quote",
+    title: pageTitle,
 
-    description:
-        "Ready to grow your business? Contact Izh Tech for software development, web development and digital marketing. Get your free consultation today.",
+    description: pageDescription,
 
     alternates: {
         canonical: "https://izhtech.com/contact",
     },
+
+    ...socialMetadata({
+        title: pageTitle,
+        description: pageDescription,
+        path: "/contact",
+    }),
 };
 
 const ContactPage = async () => {
