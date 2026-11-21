@@ -179,7 +179,7 @@ export async function generateMetadata({
 
     return {
         title:
-            `${serviceSlug?.title} Solutions and Services - Izh Tech` ||
+            `${serviceSlug?.title?.trim()} Solutions and Services - Izh Tech` ||
             "Izh Tech Services",
 
         description:
@@ -193,7 +193,7 @@ export async function generateMetadata({
 
         openGraph: {
             title:
-                `${serviceSlug?.title} Solutions and Services - Izh Tech`,
+                `${serviceSlug?.title?.trim()} Solutions and Services - Izh Tech`,
 
             description:
                 serviceSlug?.shortNote,
@@ -217,7 +217,7 @@ export async function generateMetadata({
                 "summary_large_image",
 
             title:
-                `${serviceSlug?.title} Solutions and Services - Izh Tech`,
+                `${serviceSlug?.title?.trim()} Solutions and Services - Izh Tech`,
 
             description:
                 serviceSlug?.shortNote,
@@ -288,7 +288,11 @@ const ServiceSlugPage = async ({
                         featuredImagePath={
                             imageUrl
                         }
-                        header=""
+                        header={
+                            serviceSlug?.title
+                                ? `${serviceSlug.title.trim()} Services`
+                                : ""
+                        }
                     />
 
                 </div>

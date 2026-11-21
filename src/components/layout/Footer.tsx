@@ -57,6 +57,7 @@ export default function Footer({
                         <Image
                             src="/izhtech-logo-white.png"
                             alt="Izh Tech Logo"
+                            title="Izh Tech Logo"
                             width={100}
                             height={80}
                             className="w-16 h-auto mb-4"

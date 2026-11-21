@@ -78,9 +78,11 @@ export default function BlogCard({
             <Image
                 src={imageUrl}
                 alt={item.title}
-                fill
+                title={item.title}
+                width={1600}
+                height={900}
                 preload={variant === "home"}
-                className="object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
                 sizes="(max-width: 768px) 100vw, 33vw"
                 unoptimized={true}
             />
@@ -142,6 +144,7 @@ export default function BlogCard({
                 <Image
                     src={imageUrl}
                     alt={item.title || "Image"}
+                    title={item.title || "Image"}
                     className="w-full h-60 object-cover"
                     width={1600}
                     height={900}

@@ -60,6 +60,7 @@ export default function PartnerCompany({
                                     <Image
                                         src={`${BASE_URL}/uploads/${client.logo.replace(/\\/g, "/")}`}
                                         alt={client.name}
+                                        title={client.name}
                                         width={120}
                                         height={80}
                                         loading="lazy"

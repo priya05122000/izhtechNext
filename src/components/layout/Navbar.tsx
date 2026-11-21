@@ -48,6 +48,7 @@ export default function Navbar() {
                     <Image
                         src="/izhtech-logo.png"
                         alt="Izh Tech logo | Your Digital Partner"
+                        title="Izh Tech logo | Your Digital Partner"
                         width={100}
                         height={80}
                         className="w-16 h-auto"

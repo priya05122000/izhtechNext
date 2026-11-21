@@ -25,6 +25,7 @@ const Counts = ({ awards, designers }: CountsProps) => {
                                 <Image
                                     src="/images/about/diamond.webp"
                                     alt="Decorative diamond icon"
+                                    title="Decorative diamond icon"
                                     className="w-12 h-10 lg:w-8 lg:h-6"
                                     width={48}
                                     height={40}
@@ -43,6 +44,7 @@ const Counts = ({ awards, designers }: CountsProps) => {
                                 <Image
                                     src="/images/about/square.webp"
                                     alt="Decorative square icon"
+                                    title="Decorative square icon"
                                     className="w-10 h-10"
                                     width={40}
                                     height={40}

@@ -148,6 +148,7 @@ const BlogView = ({ blogSlug }: BlogViewProps) => {
           <Image
             src={imageUrl}
             alt={blogSlug?.title}
+            title={blogSlug?.title}
             width={1600}
             height={900}
             preload

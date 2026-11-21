@@ -57,6 +57,22 @@ function CustomObject({
       "/images/objects/yellow-doted.webp",
   };
 
+  // Short descriptive alt text. The image stays aria-hidden, so screen readers
+  // still skip it; this only satisfies crawlers that flag empty alt attributes.
+  const objectAlts: Record<CustomObjectProps["variants"], string> = {
+    "circle-3": "Izh Tech decorative circle shape",
+    "half-dash-yellow": "Izh Tech decorative yellow dashed curve",
+    "full": "Izh Tech decorative hero background shape",
+    "green": "Izh Tech decorative green animated shape",
+    "orange-half-circle-lines": "Izh Tech decorative orange half circle lines",
+    "green-disk": "Izh Tech decorative green disk",
+    "orange-disk": "Izh Tech decorative orange disk",
+    "line-teal-up": "Izh Tech decorative teal lines",
+    "blue-short-line-left": "Izh Tech decorative blue animated lines",
+    "text-rotate": "Izh Tech decorative rotating text",
+    "yellow-doted": "Izh Tech decorative yellow dots",
+  };
+
   // Only Lighthouse warning images
   const objectSizes = {
 
@@ -122,7 +138,8 @@ function CustomObject({
     <img
       className={className}
       src={imageSrc}
-      alt=""
+      alt={objectAlts[variants]}
+      title={objectAlts[variants]}
       aria-hidden="true"
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}

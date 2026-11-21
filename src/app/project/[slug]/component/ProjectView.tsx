@@ -8,7 +8,8 @@ import { fadeIn } from "@/src/shared/animation/variants";
 import SectionViewHeader from "@/src/shared/components/SectionViewHeader";
 import LinkButton from "@/src/shared/components/LinkButton";
 
-import styles from "./project.module.css";
+import styles from "./project.module.css";
+import { nofollowExternalLinks } from "@/src/lib/html";
 
 /* -------------------------------------------------------------------------- */
 /*                                   TYPES                                    */
@@ -87,6 +88,7 @@ const HeroImage = ({
                 <Image
                     src={`${BASE_URL}/uploads/${imagePath}`}
                     alt={title || "Project Image"}
+                    title={title || "Project Image"}
                     width={1600}
                     height={900}
                     sizes="100vw"
@@ -139,7 +141,7 @@ const ProjectIntro = ({
                 "
                 style={{ lineHeight: 1.4 }}
                 dangerouslySetInnerHTML={{
-                    __html: shortNote || "",
+                    __html: nofollowExternalLinks(shortNote),
                 }}
             />
 
@@ -183,6 +185,7 @@ const DescriptionBlock = ({
                     <Image
                         src={`${BASE_URL}/uploads/${imagePath}`}
                         alt={`${projectName} image ${index + 1}`}
+                        title={`${projectName} image ${index + 1}`}
                         width={1200}
                         height={800}
                         loading="lazy"
@@ -216,7 +219,7 @@ const DescriptionBlock = ({
                         ${styles["project-description"]}
                     `}
                     dangerouslySetInnerHTML={{
-                        __html: description || "",
+                        __html: nofollowExternalLinks(description),
                     }}
                 />
 

@@ -71,6 +71,7 @@ const WhyWorkWithUs = () => {
                     <Image
                         src="/images/life-at-izhtech-careers.webp"
                         alt="Life at Izh Tech"
+                        title="Life at Izh Tech"
                         // className="w-full h-full lg:h-170 xl:h-162.5 object-cover"
                         className="
     w-full

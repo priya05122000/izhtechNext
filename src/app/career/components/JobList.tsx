@@ -128,6 +128,7 @@ const JobList = ({ jobLists, jobRoles = [], activeRoleId }: JobListProps) => {
           <img
             src="/images/no-jobs-available.png"
             alt="No jobs available"
+            title="No jobs available"
             className="w-20 h-20  object-contain mx-auto mb-4"
           />
 

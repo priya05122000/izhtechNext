@@ -20,6 +20,7 @@ const Details = ({ description, featuredImagePath, header }: propValues) => {
                         <motion.img
                             src={featuredImagePath}
                             alt={header || "Service details image"}
+                            title={header || "Service details image"}
                             className="w-full rounded-xl"
                             width={1200}
                             height={800}

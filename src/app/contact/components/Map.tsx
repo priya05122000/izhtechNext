@@ -13,6 +13,7 @@ const Map = () => {
                     <Image
                         src="/izhtech-office-location-map.webp"
                         alt="Izh Tech Location"
+                        title="Izh Tech Location"
                         width={1600}
                         height={600}
                         className="w-full h-125 object-cover object-top"

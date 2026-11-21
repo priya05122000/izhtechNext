@@ -125,6 +125,7 @@ const Slider = ({ testimonials }: TestimonialProps) => {
                                                             <Image
                                                                 src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/${testimonial?.imagePath}`}
                                                                 alt={testimonial?.name || "Testimonial image"}
+                                                                title={testimonial?.name || "Testimonial image"}
                                                                 width={48}
                                                                 height={48}
                                                                 loading="lazy"

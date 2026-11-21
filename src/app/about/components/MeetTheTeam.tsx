@@ -74,6 +74,7 @@ const MeetTheTeam = ({ employees }: MeetTheTeamProps) => {
                                 <Image
                                     src={`${BASE_URL}/uploads/${employee.image}`}
                                     alt={employee.name}
+                                    title={employee.name}
                                     width={800}
                                     height={1000}
                                     sizes="(max-width: 640px) 100vw,

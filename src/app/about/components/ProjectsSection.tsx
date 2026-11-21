@@ -5,7 +5,8 @@ import Link from "next/link";
 import React from "react";
 import { useRouter } from "next/navigation";
 import LinkButton from "@/src/shared/components/LinkButton";
-import Image from "next/image";
+import Image from "next/image";
+import { nofollowExternalLinks } from "@/src/lib/html";
 
 interface Project {
     id: string;
@@ -345,9 +346,9 @@ const ProjectsSection = ({ projects }: ProjectsSectionProps) => {
                                                         <h4
                                                             className="text-[15px] md:text-[12px] lg:text-[15px] font-semibold pr-[0.6rem] tracking-[0.4px] text-[#222] mt-4"
                                                             dangerouslySetInnerHTML={{
-                                                                __html:
-                                                                    project.shortNote ||
-                                                                    "",
+                                                                __html: nofollowExternalLinks(
+                                                                    project.shortNote
+                                                                ),
                                                             }}
                                                         />
 
@@ -373,6 +374,7 @@ const ProjectsSection = ({ projects }: ProjectsSectionProps) => {
                                                 <Image
                                                     key={index}
                                                     alt={project.title || `Project ${index + 1}`}
+                                                    title={project.title || `Project ${index + 1}`}
                                                     className="show-image absolute w-full h-full object-contain object-center transition-opacity duration-500 ease-in-out opacity-100! transform! translate-y-0! z-10 cursor-pointer"
                                                     src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/${project?.featuredImagePath}`}
                                                     width={1600}
@@ -438,6 +440,7 @@ const ProjectsSection = ({ projects }: ProjectsSectionProps) => {
 
                                                 <Image
                                                     alt={project.title || `Project ${index + 1}`}
+                                                    title={project.title || `Project ${index + 1}`}
                                                     className="show-image w-full h-full object-cover mb-5"
                                                     src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/${project?.projectImagePath}`}
                                                     width={1600}
@@ -461,9 +464,9 @@ const ProjectsSection = ({ projects }: ProjectsSectionProps) => {
                                         <h4
                                             className="text-[15.6px] font-semibold tracking-[0.4px] text-[#222] mt-5 mb-5"
                                             dangerouslySetInnerHTML={{
-                                                __html:
-                                                    project.shortNote ||
-                                                    "",
+                                                __html: nofollowExternalLinks(
+                                                    project.shortNote
+                                                ),
                                             }}
                                         />
 

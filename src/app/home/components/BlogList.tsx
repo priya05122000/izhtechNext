@@ -143,8 +143,10 @@ lg:p-8">
                                                             <Image
                                                                 src={imageUrl}
                                                                 alt={item.title}
-                                                                fill
-                                                                className="z-0 object-cover "
+                                                                title={item.title}
+                                                                width={1600}
+                                                                height={900}
+                                                                className="absolute inset-0 h-full w-full z-0 object-cover"
                                                                 sizes="(max-width: 768px) 100vw, 33vw"
                                                                 unoptimized={true}
                                                             />

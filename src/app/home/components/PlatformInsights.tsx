@@ -35,6 +35,7 @@ const PlatformInsights = ({ siteInfo }: MissionStatementProps) => {
                                 className="justify-center h-auto mx-auto"
                                 src="/images/platform-insights.webp"
                                 alt="Platform insights illustration"
+                                title="Platform insights illustration"
                                 width={1200}
                                 height={800}
                                 loading="lazy"

@@ -67,6 +67,7 @@ const FilterJobs = ({
             <Image
               src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/${career[0].careerBannerImage}`}
               alt="Career Banner"
+              title="Career Banner"
               className="
     relative
     z-10

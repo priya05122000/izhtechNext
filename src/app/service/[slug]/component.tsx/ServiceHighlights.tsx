@@ -147,8 +147,13 @@ export default function ServiceHighlights({
                                                 item.name ||
                                                 "Service highlight image"
                                             }
-                                            fill
-                                            className="object-cover"
+                                            title={
+                                                item.name ||
+                                                "Service highlight image"
+                                            }
+                                            width={1600}
+                                            height={900}
+                                            className="absolute inset-0 h-full w-full object-cover"
                                             sizes="
                                                 (max-width: 768px) 100vw,
                                                 (max-width: 1024px) 50vw,

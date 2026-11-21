@@ -35,6 +35,7 @@ const Banner = () => {
                         <Image
                             src="/images/about/izhtech-team-office-workspace.webp"
                             alt="Business Growth Solution"
+                            title="Business Growth Solution"
                             width={651}
                             height={511}
                             priority

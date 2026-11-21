@@ -149,8 +149,13 @@ const ProjectCard = ({
                             project.projectName ||
                             "Project image"
                         }
-                        fill
-                        className="object-cover"
+                        title={
+                            project.projectName ||
+                            "Project image"
+                        }
+                        width={1600}
+                        height={900}
+                        className="absolute inset-0 h-full w-full object-cover"
                         sizes="
                         (max-width: 768px) 100vw,
                         (max-width: 1024px) 50vw,
