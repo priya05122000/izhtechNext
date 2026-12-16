@@ -210,8 +210,8 @@ const CareerPage = async () => {
         title="Career"
         description={
           <>
-            Are you Looking for Your Dream{" "}
-            <span className="text-[#0E3BF9]">Job?</span>
+           Looking for Your Next Career{" "}
+            <span className="text-[#0E3BF9]">Opportunity?</span>
           </>
         }
         srOnlyText="Izh Tech provides career opportunities in web development, mobile app development, branding and digital marketing."

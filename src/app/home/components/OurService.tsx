@@ -13,53 +13,53 @@ import DynamicIcon from "@/src/shared/components/Icon";
 /* -------------------------------------------------------------------------- */
 
 interface ServicesHighlightsModal {
-    id: string;
-    name: string;
-    description: string;
-    imagePath?: string;
-    icon?: string;
-    order: number;
-    isActive: boolean;
-    serviceId: string;
-    createdAt?: string;
-    updatedAt?: string;
-    deletedAt?: string;
+  id: string;
+  name: string;
+  description: string;
+  imagePath?: string;
+  icon?: string;
+  order: number;
+  isActive: boolean;
+  serviceId: string;
+  createdAt?: string;
+  updatedAt?: string;
+  deletedAt?: string;
 }
 
 interface ServicesFeaturesModal {
-    id: string;
-    title: string;
-    description: string;
-    imagePath?: string;
-    icon?: string;
-    isFeatured: boolean;
-    order: number;
-    isActive: boolean;
-    serviceId: string;
-    createdAt?: string;
-    updatedAt?: string;
-    deletedAt?: string;
+  id: string;
+  title: string;
+  description: string;
+  imagePath?: string;
+  icon?: string;
+  isFeatured: boolean;
+  order: number;
+  isActive: boolean;
+  serviceId: string;
+  createdAt?: string;
+  updatedAt?: string;
+  deletedAt?: string;
 }
 
 interface Services {
-    id: string;
-    slug: string;
-    title?: string;
-    shortNote?: string;
-    description?: string;
-    icon?: string;
-    order?: number;
-    isActive?: boolean;
-    featuredImagePath?: string;
-    createdAt?: string;
-    updatedAt?: string;
-    deletedAt?: string;
-    serviceFeatures: ServicesFeaturesModal[];
-    serviceHighlights: ServicesHighlightsModal[];
+  id: string;
+  slug: string;
+  title?: string;
+  shortNote?: string;
+  description?: string;
+  icon?: string;
+  order?: number;
+  isActive?: boolean;
+  featuredImagePath?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  deletedAt?: string;
+  serviceFeatures: ServicesFeaturesModal[];
+  serviceHighlights: ServicesHighlightsModal[];
 }
 
 interface OurServiceProps {
-    services: Services[];
+  services: Services[];
 }
 
 /* -------------------------------------------------------------------------- */
@@ -69,61 +69,46 @@ interface OurServiceProps {
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const colors = [
-    "bg-purple-300",
-    "bg-pink-300",
-    "bg-cyan-300",
-    "bg-indigo-300",
-    "bg-teal-300",
-    "bg-orange-300",
-    "bg-lime-300",
-    "bg-red-300",
-    "bg-blue-300",
-    "bg-green-300",
+  "bg-purple-300",
+  "bg-pink-300",
+  "bg-cyan-300",
+  "bg-indigo-300",
+  "bg-teal-300",
+  "bg-orange-300",
+  "bg-lime-300",
+  "bg-red-300",
+  "bg-blue-300",
+  "bg-green-300",
 ];
 
 /* -------------------------------------------------------------------------- */
 /*                              HELPER FUNCTION                               */
 /* -------------------------------------------------------------------------- */
 
-const getFeaturedServices = (
-    features: ServicesFeaturesModal[]
-) => {
-    return features
-        ?.filter(
-            (feature) =>
-                feature.isFeatured &&
-                feature.isActive
-        )
-        .sort(
-            (a, b) =>
-                (a.order ?? 0) - (b.order ?? 0)
-        )
-        .slice(0, 3);
+const getFeaturedServices = (features: ServicesFeaturesModal[]) => {
+  return features
+    ?.filter((feature) => feature.isFeatured && feature.isActive)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .slice(0, 3);
 };
 
 /* -------------------------------------------------------------------------- */
 /*                              FEATURE COMPONENT                             */
 /* -------------------------------------------------------------------------- */
 
-const FeatureCard = memo(({
-    feature,
-    index,
-}: {
-    feature: ServicesFeaturesModal;
-    index: number;
-}) => {
-
+const FeatureCard = memo(
+  ({ feature, index }: { feature: ServicesFeaturesModal; index: number }) => {
     // console.log(feature.icon);
     return (
-        <div
-            className="
+      <div
+        className="
                 flex
                 flex-col
                 lg:w-full
             "
-        >
-            <span
-                className={`
+      >
+        <span
+          className={`
                     flex
                     items-center
                     justify-center
@@ -134,31 +119,30 @@ const FeatureCard = memo(({
                     shrink-0
                     ${colors[index % colors.length]}
                 `}
-            >
-                <DynamicIcon
-                    iconName={feature.icon}
-                    size={28}
-                    className="text-white"
-                />
-            </span>
+        >
+          <DynamicIcon
+            iconName={feature.icon}
+            size={28}
+            className="text-white"
+          />
+        </span>
 
-            <h4 className="pt-2 font-bold text-base">
-                {feature.title}
-            </h4>
+        <h4 className="pt-2 font-bold text-base">{feature.title}</h4>
 
-            <div
-                className="
+        <div
+          className="
                     pt-2
                     pb-3
                     text-sm
                 "
-                dangerouslySetInnerHTML={{
-                    __html: feature.description || "",
-                }}
-            />
-        </div>
+          dangerouslySetInnerHTML={{
+            __html: feature.description || "",
+          }}
+        />
+      </div>
     );
-});
+  },
+);
 
 FeatureCard.displayName = "FeatureCard";
 
@@ -166,67 +150,54 @@ FeatureCard.displayName = "FeatureCard";
 /*                                MAIN COMPONENT                              */
 /* -------------------------------------------------------------------------- */
 
-const OurService = ({
-    services,
-}: OurServiceProps) => {
+const OurService = ({ services }: OurServiceProps) => {
+  const [activeTab, setActiveTab] = useState(0);
 
-    const [activeTab, setActiveTab] = useState(0);
+  const sortedServices = useMemo(() => {
+    return [...services].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  }, [services]);
 
-    const sortedServices = useMemo(() => {
-        return [...services].sort(
-            (a, b) =>
-                (a.order ?? 0) - (b.order ?? 0)
-        );
-    }, [services]);
+  const activeService = sortedServices?.[activeTab];
 
-    const activeService =
-        sortedServices?.[activeTab];
+  if (!services?.length) {
+    return <p>No services available at the moment.</p>;
+  }
 
-    if (!services?.length) {
-        return (
-            <p>
-                No services available at the moment.
-            </p>
-        );
-    }
-
-    return (
-        <section
-            className="
+  return (
+    <section
+      className="
                 container-fluid
                 mx-auto
                 lg:px-8
                 xl:container
             "
-        >
-            <div
-                className="
+    >
+      <div
+        className="
                     rounded
                     bg-[#F7F9FA]
                     lg:px-10
                     overflow-hidden
                 "
-            >
-                <div className="relative py-10">
+      >
+        <div className="relative py-10">
+          {/* ------------------------------------------------------------------ */}
+          {/*                               HEADING                              */}
+          {/* ------------------------------------------------------------------ */}
 
-                    {/* ------------------------------------------------------------------ */}
-                    {/*                               HEADING                              */}
-                    {/* ------------------------------------------------------------------ */}
-
-                    <div className="text-center">
-
-                        <p
-                            className="
+          <div className="text-center">
+            <p
+              className="
                                 pt-4
                                 pb-2
                                 text-base
                             "
-                        >
-                            #OUR SERVICE
-                        </p>
+            >
+              #OUR SERVICE
+            </p>
 
-                        <h4
-                            className="
+            <h4
+              className="
                                 pb-3
                                 text-2xl
                                 font-bold
@@ -234,35 +205,32 @@ const OurService = ({
                                 md:text-3xl
                                 lg:text-3xl
                             "
-                        >
-                            What to expect?
-                        </h4>
+            >
+              Our Expertise Across Digital and Technology
+            </h4>
+          </div>
 
-                    </div>
+          {/* ------------------------------------------------------------------ */}
+          {/*                             MAIN LAYOUT                             */}
+          {/* ------------------------------------------------------------------ */}
 
-                    {/* ------------------------------------------------------------------ */}
-                    {/*                             MAIN LAYOUT                             */}
-                    {/* ------------------------------------------------------------------ */}
-
-                    <div className="w-full lg:pl-10">
-
-                        <div
-                            className="
+          <div className="w-full lg:pl-10">
+            <div
+              className="
                                 flex
                                 flex-col
                                 gap-4
                                 xl:flex-row
                             "
-                        >
+            >
+              {/* ------------------------------------------------------------------ */}
+              {/*                              TAB BUTTONS                           */}
+              {/* ------------------------------------------------------------------ */}
 
-                            {/* ------------------------------------------------------------------ */}
-                            {/*                              TAB BUTTONS                           */}
-                            {/* ------------------------------------------------------------------ */}
-
-                            <div
-                                role="tablist"
-                                aria-label="Services"
-                                className="
+              <div
+                role="tablist"
+                aria-label="Services"
+                className="
                                     mt-8
                                     flex
                                     flex-wrap
@@ -274,26 +242,18 @@ const OurService = ({
                                     xl:flex-col
                                     xl:justify-start
                                 "
-                            >
-                                {sortedServices.map(
-                                    (
-                                        service,
-                                        index
-                                    ) => {
+              >
+                {sortedServices.map((service, index) => {
+                  const isActive = activeTab === index;
 
-                                        const isActive =
-                                            activeTab === index;
-
-                                        return (
-                                            <button
-                                                key={service.id}
-                                                role="tab"
-                                                aria-selected={isActive}
-                                                type="button"
-                                                onClick={() =>
-                                                    setActiveTab(index)
-                                                }
-                                                className={`
+                  return (
+                    <button
+                      key={service.id}
+                      role="tab"
+                      aria-selected={isActive}
+                      type="button"
+                      onClick={() => setActiveTab(index)}
+                      className={`
                                                     flex
                                                     items-center
                                                     justify-start
@@ -310,7 +270,8 @@ const OurService = ({
                                                     xl:border-r-2
                                                     cursor-pointer
 
-                                                    ${isActive
+                                                    ${
+                                                      isActive
                                                         ? `
                                                             border-[#FFD074]
                                                             text-black
@@ -321,55 +282,47 @@ const OurService = ({
                                                         `
                                                     }
                                                 `}
-                                            >
-                                                {service.title}
-                                            </button>
-                                        );
-                                    }
-                                )}
-                            </div>
+                    >
+                      {service.title}
+                    </button>
+                  );
+                })}
+              </div>
 
-                            {/* ------------------------------------------------------------------ */}
-                            {/*                              TAB CONTENT                           */}
-                            {/* ------------------------------------------------------------------ */}
+              {/* ------------------------------------------------------------------ */}
+              {/*                              TAB CONTENT                           */}
+              {/* ------------------------------------------------------------------ */}
 
-                            <div className="flex-1">
-
-                                {activeService && (
-
-                                    <div
-                                        className="
+              <div className="flex-1">
+                {activeService && (
+                  <div
+                    className="
                                             flex
                                             flex-col
                                             items-start
                                             p-5
                                             sm:flex-row
                                         "
-                                    >
+                  >
+                    {/* ------------------------------------------------------------------ */}
+                    {/*                                SERVICE CARD                        */}
+                    {/* ------------------------------------------------------------------ */}
 
-                                        {/* ------------------------------------------------------------------ */}
-                                        {/*                                SERVICE CARD                        */}
-                                        {/* ------------------------------------------------------------------ */}
-
-                                        <motion.div
-                                            key={activeService.id}
-                                            variants={fadeIn("right", 0.1)}
-                                            initial="hidden"
-                                            // animate="show"
-                                            className="will-change-transform"
-                                            whileInView="show"
-                                            viewport={{
-                                                once: true,
-                                                amount: 0.15,
-                                            }}
-                                        >
-
-                                            <Link
-                                                href={`/service/${activeService.slug}`}
-                                            >
-
-                                                <div
-                                                    className="
+                    <motion.div
+                      key={activeService.id}
+                      variants={fadeIn("right", 0.1)}
+                      initial="hidden"
+                      // animate="show"
+                      className="will-change-transform"
+                      whileInView="show"
+                      viewport={{
+                        once: true,
+                        amount: 0.15,
+                      }}
+                    >
+                      <Link href={`/service/${activeService.slug}`}>
+                        <div
+                          className="
                                                         w-full
                                                         max-w-sm
                                                         overflow-hidden
@@ -379,80 +332,71 @@ const OurService = ({
                                                         bg-white
                                                         shadow-sm
                                                     "
-                                                >
+                        >
+                          {/* IMAGE */}
 
-                                                    {/* IMAGE */}
-
-                                                    <div
-                                                        className="
+                          <div
+                            className="
                                                             relative
                                                             h-62.5
                                                             w-full
                                                             overflow-hidden
                                                             rounded-t-xl
                                                         "
-                                                    >
-                                                        <Image
-                                                            src={`${BASE_URL}/uploads/${activeService.featuredImagePath}`}
-                                                            alt={
-                                                                activeService.title ||
-                                                                "Service image"
-                                                            }
-                                                            title={
-                                                                activeService.title ||
-                                                                "Service image"
-                                                            }
-                                                            width={1600}
-                                                            height={900}
-                                                            className="absolute inset-0 h-full w-full object-cover"
-                                                            sizes="
+                          >
+                            <Image
+                              src={`${BASE_URL}/uploads/${activeService.featuredImagePath}`}
+                              alt={activeService.title || "Service image"}
+                              title={activeService.title || "Service image"}
+                              width={1600}
+                              height={900}
+                              className="absolute inset-0 h-full w-full object-cover"
+                              sizes="
                                                                 (max-width: 768px) 100vw,
                                                                 33vw
                                                             "
-                                                            preload={false}
-                                                            unoptimized={true}
-                                                        />
-                                                    </div>
+                              preload={false}
+                              unoptimized={true}
+                            />
+                          </div>
 
-                                                    {/* CONTENT */}
+                          {/* CONTENT */}
 
-                                                    <div
-                                                        className="
+                          <div
+                            className="
                                                             flex
                                                             flex-col
                                                             gap-4
                                                             p-6
                                                         "
-                                                    >
-
-                                                        <div
-                                                            className="
+                          >
+                            <div
+                              className="
                                                                 flex
                                                                 flex-col
                                                                 gap-2
                                                             "
-                                                        >
-
-                                                            <h3
-                                                                className="
+                            >
+                              <h3
+                                className="
                                                                     text-xl
                                                                     font-bold
                                                                     text-black
                                                                 "
-                                                            >
-                                                                {activeService.title}
-                                                            </h3>
+                              >
+                                {activeService.title}
+                              </h3>
 
-                                                            <div
-                                                                className="
+                              <div
+                                className="
                                                                     h-2.5
                                                                     w-full
                                                                     rounded-full
                                                                     bg-gray-200
                                                                 "
-                                                            >
-                                                                <div
-                                                                    className="
+                              >
+                                <div
+                                  className="
                                                                         h-2.5
                                                                         w-[45%]
                                                                         rounded-full
@@ -461,85 +405,63 @@ const OurService = ({
                                                                         via-purple-500
                                                                         to-pink-500
                                                                     "
-                                                                />
-                                                            </div>
+                                />
+                              </div>
+                            </div>
 
-                                                        </div>
-
-                                                        <p
-                                                            className="
+                            <p
+                              className="
                                                                 text-base
                                                                 text-gray-700
                                                             "
-                                                        >
-                                                            {activeService.shortNote || ""}
-                                                        </p>
+                            >
+                              {activeService.shortNote || ""}
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+                    </motion.div>
 
-                                                    </div>
+                    {/* ------------------------------------------------------------------ */}
+                    {/*                                FEATURES                            */}
+                    {/* ------------------------------------------------------------------ */}
 
-                                                </div>
-
-                                            </Link>
-
-                                        </motion.div>
-
-                                        {/* ------------------------------------------------------------------ */}
-                                        {/*                                FEATURES                            */}
-                                        {/* ------------------------------------------------------------------ */}
-
-                                        <div
-                                            className="
+                    <div
+                      className="
                                                 mt-0
                                                 flex-1
                                                 sm:ml-4
                                             "
-                                        >
-
-                                            <div
-                                                className="
+                    >
+                      <div
+                        className="
                                                     flex
                                                     w-full
                                                     flex-col
                                                     px-2
                                                     lg:justify-center
                                                 "
-                                            >
-
-                                                {getFeaturedServices(
-                                                    activeService.serviceFeatures
-                                                ).map(
-                                                    (
-                                                        feature,
-                                                        index
-                                                    ) => (
-                                                        <FeatureCard
-                                                            key={feature.id}
-                                                            feature={feature}
-                                                            index={index}
-                                                        />
-                                                    )
-                                                )}
-
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                )}
-
-                            </div>
-
-                        </div>
-
+                      >
+                        {getFeaturedServices(activeService.serviceFeatures).map(
+                          (feature, index) => (
+                            <FeatureCard
+                              key={feature.id}
+                              feature={feature}
+                              index={index}
+                            />
+                          ),
+                        )}
+                      </div>
                     </div>
-
-                </div>
-
+                  </div>
+                )}
+              </div>
             </div>
-
-        </section>
-    );
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default OurService;

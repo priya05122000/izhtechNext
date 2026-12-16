@@ -1,14 +1,13 @@
-"use client"
+"use client";
 import { motion } from "framer-motion";
-import { fadeIn } from '@/src/shared/animation/variants';
-import CustomObject from '@/src/shared/components/CustomObjects';
-import MissionStatement from './MissionStatement';
-import LinkButton from '@/src/shared/components/LinkButton';
-import Image from 'next/image';
+import { fadeIn } from "@/src/shared/animation/variants";
+import CustomObject from "@/src/shared/components/CustomObjects";
+import MissionStatement from "./MissionStatement";
+import LinkButton from "@/src/shared/components/LinkButton";
+import Image from "next/image";
 
 interface SiteInformation {
-
-  id: string,
+  id: string;
   companyName?: string;
   professionalExperience?: string;
   teamCount?: string;
@@ -48,22 +47,38 @@ const Banner = ({ siteInfo }: MissionStatementProps) => {
             className=" lg:w-4/6 sm:w-[80%] sm:pe-7 lg:m-0 mx-auto relative "
           >
             <div className="relative flex flex-col justify-end h-full pb-5 ">
-              <p className="z-10 text-base">#Grow_Your_Business</p>
-              <CustomObject className="absolute top-10 " variants="orange-disk" />
+              <p className="z-10 text-base">#About Izh Tech</p>
+              <CustomObject
+                className="absolute top-10 "
+                variants="orange-disk"
+              />
               <h1 className="relative pt-4 text-4xl font-bold 2xl:text-7xl lg:text-4xl md:text-4xl sm:text-4xl">
-                Innovate through software development and rise in the digital space.
+                Bringing Strategy, Creativity and Technology Together
               </h1>
-              <p className="z-10 pt-4 pb-4 text-base text-justify">
-                Izh Tech is a trusted website development company and digital
-                marketing agency dedicated to accelerating your business growth.
-                Whether you&apos;re a startup, a traditional business, or an
-                entrepreneur, we craft customized solutions to boost your online
-                visibility and strengthen your digital presence.
-              </p>
+              <div className="z-10 pt-4 pb-4 text-base text-justify gap-2 flex flex-col">
+                <p>
+                  Every business has different goals, audiences and challenges.
+                  The right digital approach begins with understanding those
+                  differences.
+                </p>
+                <p>
+                  Izh Tech is a digital marketing and technology company working
+                  across branding, website development, web applications, mobile
+                  applications and digital marketing. We bring these
+                  capabilities together to help businesses communicate clearly,
+                  connect with their audiences and strengthen their digital
+                  operations.
+                </p>
+                <p>
+                  With our presence in India and UAE, we work with businesses
+                  seeking considered digital solutions, creative expertise and
+                  dependable technology support.
+                </p>
+              </div>
 
-
-              <LinkButton href="/about" variant="outline" className="text-xs">Explore More</LinkButton>
-
+              <LinkButton href="/about" variant="outline" className="text-xs">
+                Explore More
+              </LinkButton>
             </div>
           </motion.div>
           <motion.div
@@ -116,14 +131,13 @@ const Banner = ({ siteInfo }: MissionStatementProps) => {
               preload
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
-
           </motion.div>
         </div>
 
         <MissionStatement siteInfo={siteInfo} />
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Banner
+export default Banner;

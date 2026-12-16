@@ -22,8 +22,8 @@ export default function Collaboration() {
       </div>
       <div className="md:container sm:px-8">
         <div>
-          <p className="pt-4 pb-2 text-base xl:text-lg text-white">
-            We’re a creative team who enjoy working on fresh ideas and help digital and fintech companies build a strong, memorable identity.
+          <p className="pt-4 pb-2 text-base xl:text-lg text-white md:w-[80%]">
+            Izh Tech is a software development and digital marketing company in Nagercoil, India, building websites, apps, brands and campaigns for businesses across India, the GCC and the UK.
           </p>
         </div>
       </div>
