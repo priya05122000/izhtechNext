@@ -1,57 +1,37 @@
-// "use client";
-
-// import dynamic from "next/dynamic";
-// import type {
-//   LucideProps,
-// } from "lucide-react";
-
-// interface DynamicIconProps
-//   extends LucideProps {
-//   iconName?: string;
-// }
-
-// export default function DynamicIcon({
-//   iconName,
-//   className,
-//   ...props
-// }: DynamicIconProps) {
-
-//   if (!iconName) return null;
-
-//   const Icon = dynamic(async () => {
-
-//     const icons =
-//       await import("lucide-react");
-
-//     return (
-//       icons[
-//       iconName as keyof typeof icons
-//       ] as React.ComponentType<LucideProps>
-//     );
-
-//   }, {
-//     ssr: false,
-
-//     loading: () => (
-//       <span className="w-4 h-4" />
-//     ),
-//   });
-
-//   return (
-//     <Icon
-//       className={className}
-//       {...props}
-//     />
-//   );
-// }
-
 "use client";
 
 import type { LucideProps } from "lucide-react";
-import { ICONS, IconName } from "./icons";
+import { DynamicIcon as LucideDynamicIcon, iconNames } from "lucide-react/dynamic";
+import type { IconName } from "lucide-react/dynamic";
 
-interface DynamicIconProps extends LucideProps {
+interface DynamicIconProps extends Omit<LucideProps, "ref"> {
   iconName?: string;
+}
+
+const ICON_SET = new Set<string>(iconNames);
+
+/**
+ * Admin stores names as PascalCase ("CodeXml"); lucide's dynamic loader
+ * expects kebab-case ("code-xml"). Accept either form.
+ */
+function toLucideName(name: string): IconName | null {
+  const trimmed = name.trim();
+  const base = trimmed
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
+
+  const candidates = [
+    trimmed.toLowerCase(),
+    base,
+    // e.g. "ArrowUp01" -> "arrow-up-0-1"
+    base.replace(/([a-z])(\d)/g, "$1-$2").replace(/(\d)(\d)/g, "$1-$2"),
+  ];
+
+  for (const c of candidates) {
+    if (ICON_SET.has(c)) return c as IconName;
+  }
+  return null;
 }
 
 export default function DynamicIcon({
@@ -61,23 +41,19 @@ export default function DynamicIcon({
 }: DynamicIconProps) {
   if (!iconName) return null;
 
-  const Icon =
-    ICONS[
-    iconName as IconName
-    ];
+  const name = toLucideName(iconName);
 
-  if (!Icon) {
-    console.warn(
-      `Lucide icon "${iconName}" not found in ICONS map`
-    );
-
+  if (!name) {
+    console.warn(`Lucide icon "${iconName}" not found`);
     return null;
   }
 
   return (
-    <Icon
-      className={className}
+    <LucideDynamicIcon
       {...props}
+      name={name}
+      className={className}
+      fallback={() => <span className={className} />}
     />
   );
 }
