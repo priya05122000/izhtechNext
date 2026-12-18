@@ -1,6 +1,6 @@
 import React from 'react'
+import JsonLd from "@/src/components/JsonLd";
 
-import Script from "next/script";
 
 import Banner from './components/Banner'
 import Capabilities from './components/Capabilities'
@@ -52,11 +52,7 @@ const AboutPage = async () => {
         <>
 
             {/* SEO Schema */}
-            <Script
-                id="about-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify([
+            <JsonLd id="about-schema" data={[
                         {
                             "@context": "https://schema.org",
                             "@type": "AboutPage",
@@ -99,9 +95,7 @@ const AboutPage = async () => {
                                 }
                             ]
                         }
-                    ]),
-                }}
-            />
+                    ]} />
 
             <SectionHeader
                 title="About Us"

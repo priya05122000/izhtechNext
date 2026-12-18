@@ -1,9 +1,10 @@
 // page.tsx
 
 
-import Script from "next/script";
 
 import BlogsList from "./components/BlogsList";
+import JsonLd from "@/src/components/JsonLd";
+import { breadcrumbSchema } from "@/src/lib/schema";
 
 import { getAllBlogPosts } from "@/src/services/blogPostService";
 
@@ -44,11 +45,7 @@ const BlogPage = async () => {
     return (
         <>
             {/* Blog Schema */}
-            <Script
-                id="blog-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
+            <JsonLd id="blog-schema" data={{
                         "@context": "https://schema.org",
 
                         "@type": "ItemList",
@@ -81,9 +78,9 @@ const BlogPage = async () => {
                                         blog.title,
                                 })
                             ),
-                    }),
-                }}
-            />
+                    }} />
+
+            <JsonLd id="breadcrumb-schema" data={breadcrumbSchema([{ name: "Blog", path: "/blog" }])} />
 
             <SectionHeader
                 title="Our Blogs"

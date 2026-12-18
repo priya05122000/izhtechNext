@@ -1,6 +1,7 @@
-import Script from "next/script";
 
 import Map from './components/Map';
+import JsonLd from "@/src/components/JsonLd";
+import { breadcrumbSchema } from "@/src/lib/schema";
 
 import Inquiry from './components/Inquiry';
 
@@ -96,16 +97,9 @@ const ContactPage = async () => {
         <>
 
             {/* Contact Schema */}
-            <Script
-                id="contact-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html:
-                        JSON.stringify(
-                            contactSchema
-                        ),
-                }}
-            />
+            <JsonLd id="contact-schema" data={contactSchema} />
+
+            <JsonLd id="breadcrumb-schema" data={breadcrumbSchema([{ name: "Contact", path: "/contact" }])} />
 
             <SectionHeader
                 title="Contact Us"

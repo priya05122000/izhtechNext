@@ -1,11 +1,13 @@
 import React from 'react';
+import JsonLd from "@/src/components/JsonLd";
+import { breadcrumbSchema } from "@/src/lib/schema";
 
-import Script from "next/script";
 
 import { getProjectBySlug } from '@/src/services/projectService';
 
 import ProjectView from './component/ProjectView';
 import { notFound } from 'next/navigation';
+import { cleanText, metaDescription } from "@/src/lib/seo";
 
 interface ProjectSlugPageProps {
     params: Promise<{
@@ -34,13 +36,12 @@ export async function generateMetadata({
         `https://izhtech.com/project/${slug}`;
 
     const plainDescription =
-        projectSlug?.metaDescription ||
-        "Project details";
+        metaDescription(projectSlug?.metaDescription, "Project details");
 
     return {
         title:
             projectSlug?.projectName
-                ? `${projectSlug.projectName} - Project Case Study`
+                ? `${cleanText(projectSlug.projectName)} - Project Case Study`
                 : "Project Case Study - Izh Tech",
 
         description:
@@ -53,7 +54,7 @@ export async function generateMetadata({
 
         openGraph: {
             title:
-                `${projectSlug?.projectName} Project Case Study - Izh Tech`,
+                `${cleanText(projectSlug?.projectName)} Project Case Study - Izh Tech`,
 
             description:
                 plainDescription,
@@ -77,7 +78,7 @@ export async function generateMetadata({
                 "summary_large_image",
 
             title:
-                `${projectSlug?.projectName} Project Case Study - Izh Tech`,
+                `${cleanText(projectSlug?.projectName)} Project Case Study - Izh Tech`,
 
             description:
                 plainDescription,
@@ -157,17 +158,10 @@ const ProjectSlugPage = async ({
 
             {/* Project Schema */}
             {structuredData && (
-                <Script
-                    id="project-slug-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html:
-                            JSON.stringify(
-                                structuredData
-                            ),
-                    }}
-                />
+                <JsonLd id="project-slug-schema" data={structuredData} />
             )}
+
+                <JsonLd id="breadcrumb-schema" data={breadcrumbSchema([{ name: "Projects", path: "/project" }, { name: projectSlug?.title ?? slug, path: `/project/${slug}` }])} />
 
             <ProjectView
                 projectSlug={projectSlug}

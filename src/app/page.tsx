@@ -1,6 +1,6 @@
 import React from 'react';
+import JsonLd from "@/src/components/JsonLd";
 
-import Script from "next/script";
 
 import HomePage from './home/page';
 import { socialMetadata } from "@/src/lib/seo";
@@ -117,16 +117,7 @@ const page = () => {
     <>
 
       {/* Organization Schema */}
-      <Script
-        id="organization-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              organizationSchema
-            ),
-        }}
-      />
+      <JsonLd id="organization-schema" data={organizationSchema} />
 
       <HomePage />
 

@@ -1,12 +1,13 @@
 import React from "react";
+import JsonLd from "@/src/components/JsonLd";
+import { breadcrumbSchema } from "@/src/lib/schema";
 
-import Script from "next/script";
 
 import { getJobBySlug } from "@/src/services/JobService";
 
 import CareerView from "./components/CareerView";
 import { notFound } from "next/navigation";
-import { DEFAULT_OG_IMAGE } from "@/src/lib/seo";
+import { DEFAULT_OG_IMAGE, cleanText, metaDescription } from "@/src/lib/seo";
 
 interface JobSlugPageProps {
     params: Promise<{
@@ -26,15 +27,16 @@ export async function generateMetadata({
     const currentUrl =
         `https://izhtech.com/career/${slug}`;
 
+    const description =
+        metaDescription(jobSlug?.shortNote, "Career opportunity at Izh Tech");
+
     return {
         title:
             jobSlug?.title
-                ? `${jobSlug.title} Career Opportunities - Izh Tech`
+                ? `${cleanText(jobSlug.title)} Career Opportunities - Izh Tech`
                 : "Career Opportunities - Izh Tech",
 
-        description:
-            jobSlug?.shortNote ||
-            "Career opportunity at Izh Tech",
+        description,
 
         alternates: {
             canonical:
@@ -45,8 +47,7 @@ export async function generateMetadata({
             title:
                 `${jobSlug?.title} Career Opportunities - Izh Tech`,
 
-            description:
-                jobSlug?.shortNote,
+            description,
 
             url:
                 currentUrl,
@@ -64,8 +65,7 @@ export async function generateMetadata({
             title:
                 `${jobSlug?.title} Career Opportunities - Izh Tech`,
 
-            description:
-                jobSlug?.shortNote,
+            description,
 
             images: [DEFAULT_OG_IMAGE.url],
         },
@@ -88,9 +88,12 @@ const CareerSlugPage = async ({
     const currentUrl =
         `https://izhtech.com/career/${slug}`;
 
-    // JobPosting Schema
+    // JobPosting Schema: only for open jobs with a real posting date
+    // (Google penalises JobPosting on closed jobs or with invented dates).
+    const postedAt = jobSlug.createdAt || jobSlug.updatedAt;
+
     const jobSchema =
-        jobSlug
+        jobSlug.status === "active" && postedAt
             ? {
                 "@context":
                     "https://schema.org",
@@ -111,14 +114,7 @@ const CareerSlugPage = async ({
                     jobSlug.workMode,
 
                 datePosted:
-                    new Date().toISOString(),
-
-                validThrough:
-                    new Date(
-                        new Date().setMonth(
-                            new Date().getMonth() + 1
-                        )
-                    ).toISOString(),
+                    new Date(postedAt).toISOString(),
 
                 hiringOrganization:
                 {
@@ -157,21 +153,6 @@ const CareerSlugPage = async ({
                             "IN",
                     },
                 },
-                baseSalary: {
-                    "@type": "MonetaryAmount",
-
-                    currency: "INR",
-
-                    value: {
-                        "@type": "QuantitativeValue",
-
-                        minValue: 10000,
-
-                        maxValue: 40000,
-
-                        unitText: "MONTH",
-                    },
-                },
 
                 identifier:
                 {
@@ -195,17 +176,10 @@ const CareerSlugPage = async ({
 
             {/* JobPosting Schema */}
             {jobSchema && (
-                <Script
-                    id="career-slug-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html:
-                            JSON.stringify(
-                                jobSchema
-                            ),
-                    }}
-                />
+                <JsonLd id="career-slug-schema" data={jobSchema} />
             )}
+
+                <JsonLd id="breadcrumb-schema" data={breadcrumbSchema([{ name: "Careers", path: "/career" }, { name: jobSlug?.title ?? slug, path: `/career/${slug}` }])} />
 
             <CareerView
                 jobSlug={jobSlug}

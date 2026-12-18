@@ -1,7 +1,8 @@
 import React from "react";
-import Script from "next/script";
+import JsonLd from "@/src/components/JsonLd";
 import { notFound } from "next/navigation";
 import striptags from "striptags";
+import { cleanText, metaDescription } from "@/src/lib/seo";
 
 import { getServiceBySlug } from "@/src/services/mainService";
 
@@ -177,14 +178,14 @@ export async function generateMetadata({
         slug
     );
 
+    const description =
+        metaDescription(serviceSlug?.shortNote, "Izh Tech service details");
+
     return {
         title:
-            `${serviceSlug?.title?.trim()} Solutions and Services - Izh Tech` ||
-            "Izh Tech Services",
+            `${cleanText(serviceSlug?.title)} Solutions and Services - Izh Tech`,
 
-        description:
-            serviceSlug?.shortNote ||
-            "Izh Tech service details",
+        description,
 
         alternates: {
             canonical:
@@ -193,10 +194,9 @@ export async function generateMetadata({
 
         openGraph: {
             title:
-                `${serviceSlug?.title?.trim()} Solutions and Services - Izh Tech`,
+                `${cleanText(serviceSlug?.title)} Solutions and Services - Izh Tech`,
 
-            description:
-                serviceSlug?.shortNote,
+            description,
 
             url:
                 currentUrl,
@@ -217,10 +217,9 @@ export async function generateMetadata({
                 "summary_large_image",
 
             title:
-                `${serviceSlug?.title?.trim()} Solutions and Services - Izh Tech`,
+                `${cleanText(serviceSlug?.title)} Solutions and Services - Izh Tech`,
 
-            description:
-                serviceSlug?.shortNote,
+            description,
 
             images: [imageUrl],
         },
@@ -261,16 +260,7 @@ const ServiceSlugPage = async ({
     return (
         <>
             {/* Service Schema */}
-            <Script
-                id="service-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html:
-                        JSON.stringify(
-                            serviceSchema
-                        ),
-                }}
-            />
+            <JsonLd id="service-schema" data={serviceSchema} />
 
             <section className="flex justify-center py-5 lg:py-8 sm:py-10 px-8">
 

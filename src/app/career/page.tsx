@@ -1,6 +1,7 @@
 import React from "react";
+import JsonLd from "@/src/components/JsonLd";
+import { breadcrumbSchema } from "@/src/lib/schema";
 
-import Script from "next/script";
 
 import WhyWorkWithUs from "./components/WhyWorkWithUs";
 
@@ -75,83 +76,18 @@ const CareerPage = async () => {
       });
     });
 
-  // JobPosting Schema
+  // ItemList of open jobs. Full JobPosting markup lives only on each
+  // job's own page: Google ignores/penalises JobPosting on listing pages.
   const jobSchema =
     filteredJobs && filteredJobs.length > 0
       ? {
           "@context": "https://schema.org",
-
-          "@graph": filteredJobs.map((job: JobModel) => ({
-            "@type": "JobPosting",
-
-            title: job.title,
-
-            description: job.shortNote,
-
-            datePosted: new Date().toISOString(),
-
-            validThrough: new Date(
-              new Date().setMonth(new Date().getMonth() + 1),
-            ).toISOString(),
-
-            employmentType: job.employmentMode,
-
-            workHours: job.workMode,
-
-            hiringOrganization: {
-              "@type": "Organization",
-
-              name: "Izh Tech",
-
-              sameAs: "https://izhtech.com",
-
-                                logo:
-                                    "https://izhtech.com/izhtech-logo.png",
-                            },
-
-            jobLocation: {
-              "@type": "Place",
-
-              address: {
-                "@type": "PostalAddress",
-
-                streetAddress:
-                  "III Floor, Nixon Pinnacle, North, Sarguna Veethi St, Cruz Enclave, Simon Nagar",
-
-                addressLocality: "Nagercoil",
-
-                addressRegion: "Tamil Nadu",
-
-                postalCode: "629001",
-
-                addressCountry: "IN",
-              },
-            },
-
-            baseSalary: {
-              "@type": "MonetaryAmount",
-
-              currency: "INR",
-
-              value: {
-                "@type": "QuantitativeValue",
-
-                minValue: 10000,
-
-                maxValue: 40000,
-
-                unitText: "MONTH",
-              },
-            },
-
-            identifier: {
-              "@type": "PropertyValue",
-
-              name: "Izh Tech",
-
-              value: job.id,
-            },
-
+          "@type": "ItemList",
+          name: "Open positions at Izh Tech",
+          itemListElement: filteredJobs.map((job: JobModel, i: number) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: job.title,
             url: `https://izhtech.com/career/${job.slug}`,
           })),
         }
@@ -188,23 +124,13 @@ const CareerPage = async () => {
     <section className="mx-auto container-fluid">
       {/* Job Schema */}
       {jobSchema && (
-        <Script
-          id="career-job-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jobSchema),
-          }}
-        />
+        <JsonLd id="career-job-schema" data={jobSchema} />
       )}
 
+        <JsonLd id="breadcrumb-schema" data={breadcrumbSchema([{ name: "Careers", path: "/career" }])} />
+
       {/* About Schema */}
-      <Script
-        id="career-about-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(aboutSchema),
-        }}
-      />
+      <JsonLd id="career-about-schema" data={aboutSchema} />
 
       <SectionHeader
         title="Career"

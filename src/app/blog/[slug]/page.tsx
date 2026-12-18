@@ -1,13 +1,15 @@
 // page.tsx
 
 import React from "react";
+import JsonLd from "@/src/components/JsonLd";
+import { breadcrumbSchema } from "@/src/lib/schema";
 
-import Script from "next/script";
 
 import BlogView from "./components/BlogView";
 
 import { getBlogBySlug } from "@/src/services/blogPostService";
 import { notFound } from "next/navigation";
+import { cleanText, metaDescription } from "@/src/lib/seo";
 
 interface BlogSlugPageProps {
     params: Promise<{
@@ -37,16 +39,17 @@ export async function generateMetadata({
 
     const seoTitle =
         blogSlug?.title
-            ? `${blogSlug.title} | Izh Tech`
+            ? `${cleanText(blogSlug.title)} | Izh Tech`
             : "Izh Tech Blog";
+
+    const description =
+        metaDescription(blogSlug?.shortNote, "Read this blog post");
 
     return {
         title:
             seoTitle,
 
-        description:
-            blogSlug?.shortNote ||
-            "Read this blog post",
+        description,
 
         alternates: {
             canonical:
@@ -57,8 +60,7 @@ export async function generateMetadata({
             title:
                 seoTitle,
 
-            description:
-                blogSlug?.shortNote,
+            description,
 
             url:
                 currentUrl,
@@ -81,8 +83,7 @@ export async function generateMetadata({
             title:
                 seoTitle,
 
-            description:
-                blogSlug?.shortNote,
+            description,
 
             images:
                 [imageUrl],
@@ -197,17 +198,10 @@ const BlogSlugPage = async ({
 
             {/* BlogPosting Schema */}
             {articleSchema && (
-                <Script
-                    id="blog-post-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html:
-                            JSON.stringify(
-                                articleSchema
-                            ),
-                    }}
-                />
+                <JsonLd id="blog-post-schema" data={articleSchema} />
             )}
+
+                <JsonLd id="breadcrumb-schema" data={breadcrumbSchema([{ name: "Blog", path: "/blog" }, { name: blogSlug?.title ?? slug, path: `/blog/${slug}` }])} />
 
             <BlogView
                 blogSlug={blogSlug}

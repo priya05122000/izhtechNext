@@ -52,3 +52,22 @@ export function socialMetadata({
         },
     };
 }
+
+/** Collapse runs of whitespace (CMS text often has double spaces). */
+export function cleanText(text?: string | null): string {
+    return (text ?? "").replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Meta description from CMS text: whitespace cleaned and cut at a word
+ * boundary to fit `max` characters, so search results don't cut it
+ * mid-word. Still fix over-long text in the CMS where possible.
+ */
+export function metaDescription(text?: string | null, fallback = "", max = 160): string {
+    const s = cleanText(text) || fallback;
+    if (s.length <= max) return s;
+    const cut = s.slice(0, max - 1);
+    const lastSpace = cut.lastIndexOf(" ");
+    const trimmed = lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut;
+    return `${trimmed.replace(/[\s,;:.\-–—]+$/, "")}…`;
+}

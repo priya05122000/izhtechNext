@@ -1,6 +1,7 @@
 import React from 'react';
+import JsonLd from "@/src/components/JsonLd";
+import { breadcrumbSchema } from "@/src/lib/schema";
 
-import Script from "next/script";
 
 import { getAllProjects } from '@/src/services/projectService';
 
@@ -112,17 +113,10 @@ const ProjectPage = async () => {
 
             {/* Project Schema */}
             {itemListSchema && (
-                <Script
-                    id="project-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html:
-                            JSON.stringify(
-                                itemListSchema
-                            ),
-                    }}
-                />
+                <JsonLd id="project-schema" data={itemListSchema} />
             )}
+
+                <JsonLd id="breadcrumb-schema" data={breadcrumbSchema([{ name: "Projects", path: "/project" }])} />
 
             <SectionHeader
                 title="Our Projects"
